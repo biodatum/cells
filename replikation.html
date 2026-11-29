@@ -69,6 +69,27 @@ select.btn{padding-right:8px}
 .b-hel{--b:var(--c-tf)}.b-pol{--b:var(--accent)}.b-pri{--b:var(--c-sp)}.b-pol1{--b:var(--c-exon)}.b-lig{--b:var(--c-lig)}
 .form,.leader,.chip{pointer-events:none}
 
+/* Überblick (herausgezoomt) */
+.buehne svg#ueberblick{min-width:640px}
+.buehne.zoomt{overflow:hidden}
+.zoomt svg#ueberblick{animation:raus .6s ease-out;transform-origin:70% 50%}
+.zoomt svg#buehne{animation:rein .6s ease-out;transform-origin:70% 50%}
+@keyframes raus{from{transform:scale(2.1);opacity:.2}}
+@keyframes rein{from{transform:scale(.48);opacity:.2}}
+@media (prefers-reduced-motion: reduce){.zoomt svg#ueberblick,.zoomt svg#buehne{animation:none}}
+.u-alt{fill:none;stroke:var(--muted);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.u-paar{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.u-neu{stroke-width:6}
+.u-leit{stroke:var(--accent);fill:var(--accent)}
+.u-folge{stroke:var(--c-fa);fill:var(--c-fa)}
+.u-rna{stroke:var(--c-sp);fill:var(--c-sp)}
+.u-pfeil{stroke:none}
+.u-nick{stroke:var(--c-nick);stroke-width:3}
+.u-enzym{fill:color-mix(in srgb,var(--b) 22%,transparent);stroke:var(--b);stroke-width:2}
+.u-name{font-size:16px;font-weight:800;fill:var(--ink)}
+.u-info{font-size:13px;font-weight:700;fill:var(--muted)}
+.u-rahmen{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 5;opacity:.6}
+
 /* Phasen, Status, Legende */
 .phasen{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
 .phasen li{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-weight:600}
@@ -307,6 +328,7 @@ html.eingebettet body > *:not(.eingebettet-hinweis){display:none!important}
       <div class="steuer" role="group" aria-label="Steuerung">
         <button class="btn haupt" type="button" id="start">Replikation starten</button>
         <button class="btn" type="button" id="neu" title="Eine neue zufällige Sequenz würfeln">Neue Sequenz</button>
+        <button class="btn" type="button" id="zoom" aria-pressed="false" title="Zwischen Nahansicht und Überblick wechseln">🔍− Herauszoomen</button>
         <label class="regler">Fragmentlänge
           <select class="btn" id="fragLaenge" aria-label="Länge der Okazaki-Fragmente in Basen">
             <option value="8">8 Basen</option>
@@ -316,7 +338,8 @@ html.eingebettet body > *:not(.eingebettet-hinweis){display:none!important}
         </label>
         <label class="regler">Tempo <input type="range" id="tempo" min="0.5" max="3" step="0.5" value="1" aria-label="Tempo der Animation"></label>
       </div>
-      <div class="buehne"><svg id="buehne" viewBox="0 0 980 340" role="img" aria-label="Eine Replikationsgabel: Die DNA-Doppelhelix wird von links nach rechts geöffnet, an beiden Einzelsträngen entstehen neue Stränge"></svg></div>
+      <div class="buehne"><svg id="buehne" viewBox="0 0 980 340" role="img" aria-label="Eine Replikationsgabel: Die DNA-Doppelhelix wird von links nach rechts geöffnet, an beiden Einzelsträngen entstehen neue Stränge"></svg><svg id="ueberblick" viewBox="0 0 980 340" role="img" aria-label="Überblick: eine Replikationsblase mit zwei Gabeln, die in entgegengesetzte Richtungen laufen; die Pfeilspitzen zeigen die 3'-Enden der neuen Stränge" hidden></svg></div>
+      <p class="klein" id="ueberblickText" hidden>Überblick: Vom Startpunkt in der Mitte laufen zwei Gabeln nach außen, die Nahansicht zeigt die rechte (gestrichelter Rahmen). Die Pfeilspitzen sind die 3'-Enden, dort wachsen die neuen Stränge. Vergleiche an jeder Gabel die Pfeilrichtung mit der Laufrichtung der Gabel. Verfolge dann einen neuen Strang von der linken zur rechten Seite.</p>
       <ol class="phasen" id="phasen" aria-label="Phasen der Replikation">
         <li data-p="1"><span class="nr">1</span>Initiation</li>
         <li data-p="2"><span class="nr">2</span>Primer und Verlängerung</li>
@@ -362,6 +385,7 @@ html.eingebettet body > *:not(.eingebettet-hinweis){display:none!important}
       <li>In der Zelle arbeiten Helikase und Polymerasen gekoppelt im Replisom. Die Vorlage des Folgestrangs bildet dabei eine Schleife, so dass beide Polymerasen in derselben Richtung mit der Gabel wandern. Hier sind sie einzeln gezeichnet; eine Polymerase pro Fragment, sie wandert in Wirklichkeit weiter zum nächsten Primer.</li>
       <li>Die Gabel läuft immer von links nach rechts, der obere Strang ist die Vorlage des Folgestrangs. Geschwindigkeit und Dauer sind nicht maßstäblich: Die Gabel läuft in Bakterien mit etwa 1000 Nucleotiden pro Sekunde, in Zellen mit Kern mit etwa 50.</li>
       <li>Die Polymerase I entfernt in Bakterien den Primer vom 5'-Ende her und baut gleichzeitig am 3'-Ende des Nachbarn an (Nick-Translation). Hier wird jedes Nucleotid einzeln ausgetauscht. Die Ligase braucht Energie: ATP, in Bakterien NAD⁺.</li>
+      <li>Der Überblick zeigt dieselbe Replikation mit beiden Gabeln, ohne Basen. Die linke Gabel ist als genaues, um 180° gedrehtes Abbild der rechten gezeichnet; in der Zelle laufen die beiden Gabeln nicht im Gleichschritt, und ihre Okazaki-Fragmente beginnen nicht spiegelbildlich.</li>
       <li>Die Sequenz der Tochterstränge folgt allein aus der Basenpaarung (A–T, G–C, siehe „Basenpaarung“). Jede Tochter-Doppelhelix enthält einen alten und einen neuen Strang: Die Replikation ist semikonservativ (Meselson und Stahl, 1958).</li>
     </ul>
   </details>
@@ -613,6 +637,7 @@ function aufbauen(neueSequenz){
   BL = {hel: blob("b-hel", "Helikase"), polL: blob("b-pol", "DNA-Polymerase III"), polF: blob("b-pol", "DNA-Polymerase III"), priL: blob("b-pri", "Primase"), priF: blob("b-pri", "Primase"), pol1: blob("b-pol1", "DNA-Polymerase I"), lig: blob("b-lig", "DNA-Ligase")};
   ordneAlle(true);
   zeichneAlleBlobs();
+  zeichneUeberblick();
   phase = "leer";
   chips(0);
   $("ergebnis").hidden = true; $("erklaerung").hidden = true;
@@ -685,6 +710,92 @@ function neueZelle(s, c, typ){
   if (derselbe) verbinde(s, s === "leit" ? c - 1 : c, true);
 }
 
+/* ---------- Überblick: die ganze Replikationsblase ---------- */
+// Rechte Hälfte = Zustand der Nahansicht. Die linke Gabel ist das um 180° gedrehte Abbild: Darum wird nur die obere
+// Hälfte jedes Stranges berechnet und ein zweites Mal gedreht gezeichnet. u ist die Lage in Spalten ab dem Startpunkt.
+const UM = 490, UY = 170, US = 9.5;                       // Mitte (Startpunkt) und Breite einer Spalte
+const ub = $("ueberblick");
+let uAn = false;
+const ux = u => UM + u * US;
+function uOffen(u){
+  return glatt(Math.max((G.f - Math.abs(u)) / 5, G.zu));
+}
+const uAlt = u => UY - lerp(8, 56, uOffen(u));            // obere Vorlage
+const uNeu = u => uAlt(u) - 17;                            // oberer neuer Strang
+function zeichneUeberblick(){
+  if (!uAn) return;
+  ub.replaceChildren();
+  const text = (x, y, t, klasse) => { el("text", {class: klasse, x, y, "text-anchor": "middle"}, ub).textContent = t; };
+  el("rect", {class: "u-rahmen", x: ux(-RAND), y: 40, width: (N + 2 * RAND) * US, height: 260, rx: 12}, ub);
+  text(ux((N + RAND) / 2), 317, "Ausschnitt der Nahansicht", "u-info");
+  const ende = N + 8;
+  const oben = el("g", {}, ub), unten = el("g", {transform: `rotate(180 ${UM} ${UY})`}, ub);
+  [oben, unten].forEach(g => {
+    // alte Stränge (Vorlagen)
+    let pts = "";
+    for (let u = -ende; u <= ende; u += 0.5) pts += `${ux(u)},${uAlt(u)} `;
+    el("polyline", {class: "u-alt", points: pts}, g);
+    // neue Stränge: links der Leitstrang der linken Gabel, rechts der Folgestrang der rechten; 5'→3' zeigt oben immer nach links
+    const zellen = [];
+    for (let c = N - 1; c >= 0; c--) zellen.push({s: "leit", c, u0: -c - 1, links: J.leit[c + RAND]});
+    for (let c = 0; c < N; c++) zellen.push({s: "folge", c, u0: c, links: J.folge[c - 1 + RAND]});
+    zellen.forEach((z, k) => {
+      const typ = Z[z.s][z.c + RAND].typ; if (!typ) return;
+      // verbunden mit dem linken bzw. rechten Nachbarn?
+      const l = z.links && (k === 0 ? G.zu > 0 : !!Z[zellen[k - 1].s][zellen[k - 1].c + RAND].typ);
+      const n = zellen[k + 1];
+      const r = n ? n.links && !!Z[n.s][n.c + RAND].typ : J.folge[N - 1 + RAND] && G.zu > 0;
+      const farbe = typ === "rna" ? "u-rna" : z.s === "leit" ? "u-leit" : "u-folge";
+      const a = z.u0 + (l ? -0.03 : 0.18), b = z.u0 + 1 + (r ? 0.03 : -0.18);
+      el("line", {class: "u-neu " + farbe, x1: ux(a), y1: uNeu(a), x2: ux(b), y2: uNeu(b)}, g);
+      if (!l){   // freies 3'-Ende: Pfeilspitze
+        const x = ux(a), y = uNeu(a), w = Math.atan2(uNeu(a + 0.6) - y, 0.6 * US) * 180 / Math.PI;
+        el("polygon", {class: "u-pfeil " + farbe, points: "-6,0 4,-7 4,7", transform: `translate(${x} ${y}) rotate(${w})`}, g);
+      }
+    });
+    // Anschluss an die Nachbargabeln, sobald sie sich getroffen haben
+    if (G.zu > 0) [["leit", -1], ["folge", 1]].forEach(([s, r]) => {
+      el("line", {class: "u-neu u-" + s, x1: ux(r * (N + 0.18)), y1: uNeu(N), x2: ux(r * ende), y2: uNeu(N), opacity: 0.4 * G.zu}, g);
+    });
+    // Nicks
+    ZEILEN.forEach(s => NK[s].forEach((e, i) => {
+      if (e.style.display === "none") return;
+      const u = (s === "folge" ? 1 : -1) * (i - RAND + 1);
+      el("line", {class: "u-nick", x1: ux(u), x2: ux(u), y1: uNeu(u) - 11, y2: uNeu(u) + 11}, g);
+    }));
+    // Enzyme: dieselben wie in der Nahansicht
+    ["priL", "priF", "polL", "polF", "pol1", "lig"].forEach(name => {
+      const b = BL[name]; if (!b.geo || b.val <= 0.01) return;
+      const u = ((b.geo.x0 + b.geo.x1) / 2 - X0) / BW - RAND;
+      const y = b.geo.bahn === "oben" ? uNeu(u) : 2 * UY - uNeu(u);
+      el("circle", {class: "u-enzym " + b.form.classList[1], cx: ux(u), cy: y + (b.geo.dy || 0) * 0.5, r: 15, opacity: b.val}, g);
+    });
+  });
+  // Basenpaare im noch geschlossenen Teil
+  for (let u = -ende + 0.5; u < ende; u++){
+    const w = uOffen(u); if (w > 0.1) continue;
+    el("line", {class: "u-paar", x1: ux(u), x2: ux(u), y1: uAlt(u), y2: 2 * UY - uAlt(u)}, ub);
+  }
+  // Helikasen an beiden Gabeln
+  const h = BL.hel;
+  if (h.geo && h.val > 0.01) [-1, 1].forEach(r => el("ellipse", {class: "u-enzym b-hel", cx: ux(r * G.f), cy: UY + (h.geo.dy || 0) * 0.5, rx: 13, ry: 24, opacity: h.val}, ub));
+  // Beschriftungen
+  text(ux(-N / 2), 24, "← linke Gabel", "u-info"); text(ux(N / 2), 24, "rechte Gabel →", "u-info");
+  [[-1, 62, "Leitstrang"], [1, 62, "Folgestrang"], [-1, 287, "Folgestrang"], [1, 287, "Leitstrang"]].forEach(([r, y, t]) => text(ux(r * N / 2), y, t, "u-name"));
+  [[-1, -1, "5'"], [1, -1, "3'"], [-1, 1, "3'"], [1, 1, "5'"]].forEach(([r, o, t]) => text(ux(r * (ende + 1.8)), UY + o * (UY - uAlt(ende)) + 5, t, "ende"));
+}
+$("zoom").addEventListener("click", () => {
+  uAn = !uAn;
+  const buehne = svg.parentElement;
+  buehne.classList.add("zoomt");
+  svg.toggleAttribute("hidden", uAn); ub.toggleAttribute("hidden", !uAn);
+  $("ueberblickText").hidden = !uAn;
+  $("zoom").textContent = uAn ? "🔍+ Hineinzoomen" : "🔍− Herauszoomen";
+  $("zoom").setAttribute("aria-pressed", String(uAn));
+  zeichneUeberblick();
+  setTimeout(() => buehne.classList.remove("zoomt"), 650);
+});
+
 /* ---------- Texte, Phasen ---------- */
 const TEXTE = {
   leer: "Links liegt der Startpunkt der Replikation (Origin). Drücke auf „Replikation starten“.",
@@ -736,6 +847,7 @@ function bild(now){
   Object.values(BL).forEach(b => blobAnim(b, s));
   ordneAlle(false);
   zeichneAlleBlobs();
+  zeichneUeberblick();
   if (phase === "gabel-fertig" && Object.values(BL).every(b => b.val < 0.01)){ gabelFertig(); return; }
   if (phase === "bereit3" || phase === "bereit4" || phase === "fertig" || phase === "leer") { if (Object.values(BL).every(b => b.val === b.ziel)) return; }
   rafId = requestAnimationFrame(bild);
