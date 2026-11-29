@@ -25,18 +25,23 @@
     "Okazaki-Fragmente",
     "DNA-Polymerase",
     "Ligase",
-    "Replikationsgabel"
+    "Replikationsgabel",
+    "Topoisomerase",
+    "Gyrase",
+    "Superspirale"
   ],
   "pcr.html": [
     "PCR",
     "Primer",
     "Taq-Polymerase",
     "Denaturierung",
+    "Primeranlagerung",
     "Hybridisierung",
-    "Polymerisation",
+    "Elongation",
     "Zyklus",
     "Schmelztemperatur",
-    "Thermocycler"
+    "Thermocycler",
+    "Annealing"
   ],
   "gen-transkription.html": [
     "Gen",
@@ -162,5 +167,38 @@
     "Genregulation",
     "Transkriptionsfaktor",
     "Chromatin"
+  ],
+  "blutbildung.html": [
+    "Blutbildung",
+    "Transkriptionsfaktor",
+    "Genregulation",
+    "Differenzierung",
+    "Vorläuferzelle",
+    "Stammzelle",
+    "Erythrozyt",
+    "Megakaryozyt",
+    "Monozyt",
+    "Granulozyt",
+    "Knock-out",
+    "Überexpression",
+    "Boolesches Netzwerk",
+    "GATA-1",
+    "PU.1"
+  ],
+  "blutbaum.html": [
+    "Blutbildung",
+    "Stammbaum",
+    "Zeitverlauf",
+    "Transkriptionsfaktor",
+    "Genregulation",
+    "Differenzierung",
+    "Vorläuferzelle",
+    "Knock-out",
+    "Überexpression",
+    "Boolesches Netzwerk",
+    "Erythrozyt",
+    "Megakaryozyt",
+    "Monozyt",
+    "Granulozyt"
   ]
 }
