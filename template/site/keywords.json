@@ -200,5 +200,66 @@
     "Megakaryozyt",
     "Monozyt",
     "Granulozyt"
+  ],
+  "abwehr_zeitraffer.html": [
+    "Immunsystem",
+    "unspezifische Abwehr",
+    "spezifische Abwehr",
+    "Zeitachse",
+    "Gedächtniszellen",
+    "Herdenschutz",
+    "Allergie"
+  ],
+  "immunantwort_simulator.html": [
+    "Immunantwort",
+    "primäre Immunantwort",
+    "sekundäre Immunantwort",
+    "Antikörper",
+    "Impfung",
+    "passive Immunisierung",
+    "Gedächtniszellen"
+  ],
+  "allergie_mastzelle.html": [
+    "Allergie",
+    "Mastzelle",
+    "Histamin",
+    "Antihistaminikum",
+    "Immuntherapie",
+    "Antikörper"
+  ],
+  "hiv_vermehrung_therapie.html": [
+    "HIV",
+    "AIDS",
+    "T-Helferzelle",
+    "Reverse Transkriptase",
+    "Integrase",
+    "Protease",
+    "Viruslast"
+  ],
+  "bakterienwachstum.html": [
+    "Bakterien",
+    "Wachstumskurve",
+    "Generationszeit",
+    "exponentielles Wachstum",
+    "Antibiotikum",
+    "Resistenz"
+  ],
+  "herdenimmunitaet_rzahl.html": [
+    "R-Zahl",
+    "Reproduktionszahl",
+    "Herdenimmunität",
+    "Impfquote",
+    "Epidemiologie",
+    "Masern",
+    "Simulation"
+  ],
+  "impfstatus_covid.html": [
+    "Covid-19",
+    "Impfung",
+    "Impfstatus",
+    "Todesfälle",
+    "Inzidenz",
+    "CDC",
+    "Risikogruppen"
   ]
 }
