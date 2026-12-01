@@ -261,5 +261,14 @@
     "Inzidenz",
     "CDC",
     "Risikogruppen"
+  ],
+  "wettlauf_erreger_abwehr.html": [
+    "Immunsystem",
+    "Erreger",
+    "unspezifische Abwehr",
+    "spezifische Abwehr",
+    "Gedächtniszellen",
+    "Zweitinfektion",
+    "Simulation"
   ]
 }

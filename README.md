@@ -38,6 +38,7 @@ Online: https://cells.biodatum.io · Schwesterprojekt für die Chemie:
 | `allergie_mastzelle.html` | Allergie in sieben Schritten an der Mastzelle: Sensibilisierung, Histamin, Symptome; Medikamente der richtigen Stelle zuordnen. | von Hand |
 | `hiv_vermehrung_therapie.html` | HIV: Vermehrungszyklus in der T-Helferzelle, Angriffspunkte der Wirkstoffe aus Befunden bestimmen, schematischer Verlauf mit und ohne Therapie. | von Hand |
 | `bakterienwachstum.html` | Bakterienwachstum: Anlauf-, exponentielle, stationäre und Absterbephase; Generationszeit, Temperatur, Nährstoffe; Antibiotikum und Resistenz. | von Hand |
+| `wettlauf_erreger_abwehr.html` | Wettlauf Erreger gegen Abwehr: Erstinfektion, Zweitinfektion mit Gedächtniszellen und fehlende T-Helferzellen im Vergleich, mit einstellbarer Teilungszeit der Erreger. | von Hand |
 | `herdenimmunitaet_rzahl.html` | R-Zahl und Herdenimmunität: Ausbreitung in 1600 Personen simulieren, Impfquote und Wirksamkeit verändern, Schwelle ablesen. | von Hand |
 | `impfstatus_covid.html` | Covid-19 nach Alter und Impfstatus: Todesfälle und Fälle pro 100 000 und Woche, absolute Zahlen und Verhältnis (CDC-Daten, 2021–2022). | von Hand |
 | `quellen.html` | Quellen und Danksagung, Mitmachen (`#mitmachen`) | von Hand |
